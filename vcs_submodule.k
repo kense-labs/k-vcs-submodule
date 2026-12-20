@@ -1,7 +1,7 @@
 namespace vcs_submodule;
 
 import std;
-import .internal.core;
+import .internal.vcs_submodule_core;
 
 struct SubmoduleCheck {
     ok:         bool = false,
@@ -18,10 +18,10 @@ fn submodule_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn list_submodules(path: const u8[:], url: const u8[:], pinned_len: i64) -> SubmoduleCheck {
-    if !core::safe_sub_path(path) {
+    if !vcs_submodule_core::safe_sub_path(path) {
         return SubmoduleCheck { ok: false, rc: 1, .. };
     }
-    if !core::safe_url(url) {
+    if !vcs_submodule_core::safe_url(url) {
         return SubmoduleCheck { ok: false, rc: 2, .. };
     }
     if pinned_len != 40 {

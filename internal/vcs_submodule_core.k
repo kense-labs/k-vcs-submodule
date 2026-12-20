@@ -1,4 +1,4 @@
-namespace core;
+namespace vcs_submodule_core;
 
 import std;
 
