@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `8fdd9bef101f9068c15739bab0cc5752f7af0305`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `7a1f736dfdc15ecf253cdb5d556317e9ca795121`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Git 子模块清单条目校验器，强制相对路径无穿越（禁 .. 与前导 /）、安全协议 URL（https:// 或 git@）与 40 位固定提交哈希。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 2 个，为假的有 22 个。
 - 输入边界为路径安全性、URL 协议与提交哈希合法性共 24 组子模块清单校验。
-- 契约文件 SHA-256 为 `7c4eab51e88d84f8ebfe496e4a10d4a47dab524d44ac28e72ab42f4046c1fa91`。
+- 契约文件 SHA-256 为 `b5408a35aa81292ace6770b3e8e1b14d5de308e6b206c3ab49a3b748ff27d7f7`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if !core::safe_url(url) {` 改为 `    if url.len == 0 {` 后，第 4 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if !vcs_submodule_core::safe_url(url) {` 改为 `    if url.len == 0 {` 后，第 4 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
